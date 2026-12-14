@@ -11,7 +11,8 @@
         "database",
         "mapping",
         "php8",
-        "attributes"
+        "attributes",
+        "php8.5"
     ],
     "homepage": "https://github.com/julien-lin/doctrine-php",
     "license": "MIT",
@@ -27,7 +28,7 @@
         "source": "https://github.com/julien-lin/doctrine-php"
     },
     "require": {
-        "php": ">=8.0",
+        "php": "^8.5",
         "ext-pdo": "*"
     },
     "autoload": {
