@@ -40,6 +40,7 @@ if (!file_exists($autoloadPath)) {
 require_once $autoloadPath;
 
 use JulienLinard\Doctrine\EntityManager;
+use JulienLinard\Doctrine\Migration\SqlHelper;
 
 // Charger le fichier .env si disponible (optionnel)
 loadEnvFile();
@@ -193,22 +194,11 @@ function parseEnvFile(string $filePath): void
 
 /**
  * Détecte si une requête SQL est une commande DDL
- * 
- * @param string $sql Requête SQL à analyser
- * @return bool True si c'est une commande DDL
+ * (délègue à SqlHelper : ignore les commentaires SQL en tête).
  */
 function isDDLStatement(string $sql): bool
 {
-    $sql = trim($sql);
-    $ddlKeywords = ['CREATE', 'DROP', 'ALTER', 'TRUNCATE', 'RENAME'];
-    
-    foreach ($ddlKeywords as $keyword) {
-        if (stripos($sql, $keyword) === 0) {
-            return true;
-        }
-    }
-    
-    return false;
+    return SqlHelper::isDdlStatement($sql);
 }
 
 /**

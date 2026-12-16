@@ -5,6 +5,15 @@ Tous les changements notables de ce projet seront documentés dans ce fichier.
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] - 2026-12-16
+
+### Corrections
+- Détection DDL des migrations : ignore les commentaires SQL en tête (`--`, `#`, blocs C-style) qui faisaient ouvrir une transaction puis échouer avec « Aucune transaction en cours » sur MySQL/MariaDB
+- `MigrationRunner` : ne tente plus un `commit()` si le DDL a déjà fermé la transaction (commit implicite)
+
+### Added
+- Classe `SqlHelper` (`isDdlStatement`, `stripLeadingComments`) utilisée par `bin/doctrine-migrate`
+
 ## [2.0.0] - 2026-12-14
 
 ### Breaking Changes

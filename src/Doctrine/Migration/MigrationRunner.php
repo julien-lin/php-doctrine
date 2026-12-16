@@ -56,8 +56,10 @@ class MigrationRunner
                     $this->connection->execute($query);
                 }
             }
-            
-            if ($useTransaction) {
+
+            // MySQL/MariaDB : un DDL commit implicitement la transaction.
+            // Ne pas appeler commit() si PDO n'a plus de transaction active.
+            if ($useTransaction && $this->connection->inTransaction()) {
                 $this->connection->commit();
             }
         } catch (\Exception $e) {
